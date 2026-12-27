@@ -1,0 +1,10 @@
+opencv-contrib-python>=4.8,<5
+# This project uses the legacy mp.solutions Hands API. Newer MediaPipe releases
+# removed that API, so keep this compatible version until the tracker is migrated.
+mediapipe==0.10.21
+numpy>=1.24,<2
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+matplotlib>=3.7
+Pillow>=10.0
