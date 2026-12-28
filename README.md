@@ -211,6 +211,30 @@ For demonstrations outside the configured access window:
 python app.py --force-unlock
 ```
 
+### Streamlit deployment
+
+The browser app supports image uploads and camera snapshots. It does not use a
+continuous webcam stream. The trained model bundle must be included in the
+repository as either `models/sign_model.joblib` or `sign_model.joblib`.
+
+Run locally:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+To deploy on Streamlit Community Cloud:
+
+1. Push this project to a GitHub repository with the trained model bundle.
+2. Create an app from that repository and set the main file to
+   `streamlit_app.py`.
+3. Select Python 3.11, then deploy. Dependencies are listed in
+   `requirements.txt`.
+
+The Streamlit app observes the same operating hours configured in `config.py`.
+Those hours use the machine's local clock; on hosted deployments, check the
+server's timezone if the app remains locked.
+
 ---
 
 ## ⚙️ Configuration
@@ -258,7 +282,9 @@ sign-language-detection/
     └── confusion_matrix.png
 ```
 
-Generated datasets and trained artifacts are intentionally excluded from version control.
+Generated datasets and evaluation artifacts are excluded from version control.
+The current trained model bundle is included at the repository root as
+`sign_model.joblib` so the application can load it when deployed.
 
 ---
 
