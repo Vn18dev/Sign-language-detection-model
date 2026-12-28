@@ -228,8 +228,9 @@ To deploy on Streamlit Community Cloud:
 1. Push this project to a GitHub repository with the trained model bundle.
 2. Create an app from that repository and set the main file to
    `streamlit_app.py`.
-3. Select Python 3.11, then deploy. Dependencies are listed in
-   `requirements.txt`.
+3. In Advanced settings, select Python 3.12, then deploy. Do not select Python
+   3.13: the pinned MediaPipe version used by this project has no compatible
+   Linux wheel for it. Dependencies are listed in `requirements.txt`.
 
 The Streamlit app observes the same operating hours configured in `config.py`.
 Those hours use the machine's local clock; on hosted deployments, check the
