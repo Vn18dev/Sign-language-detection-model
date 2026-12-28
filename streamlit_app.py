@@ -1,6 +1,5 @@
 """Streamlit interface for image-based sign-language recognition."""
 
-from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -10,7 +9,6 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 import config
-import hand_utils
 from hand_utils import HandDetector, bounding_box, landmarks_to_features
 
 
@@ -37,15 +35,6 @@ def main():
         "This model recognizes static poses, not movement-based signs."
     )
 
-    now = datetime.now()
-    if not hand_utils.is_active(now):
-        remaining = hand_utils.fmt_delta(hand_utils.time_until_change(now))
-        st.warning(
-            f"Recognition is available between {hand_utils.window_label()}. "
-            f"It unlocks in {remaining}."
-        )
-        st.stop()
-
     model_path = available_model_path()
     if model_path is None:
         st.error(
@@ -65,8 +54,7 @@ def main():
         else ""
     )
     st.caption(
-        f"Model: {algorithm} | {len(labels)} labels{accuracy_text} "
-        f"| recognition window: {hand_utils.window_label()}"
+        f"Model: {algorithm} | {len(labels)} labels{accuracy_text}"
     )
 
     source = st.radio(

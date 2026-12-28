@@ -233,9 +233,8 @@ To deploy on Streamlit Community Cloud:
    Linux wheel for it. Python dependencies are listed in `requirements.txt`;
    Linux libraries required by OpenCV are listed in `packages.txt`.
 
-The Streamlit app observes the same operating hours configured in `config.py`.
-Those hours use the machine's local clock; on hosted deployments, check the
-server's timezone if the app remains locked.
+The Streamlit app is not restricted by the operating hours in `config.py`.
+The desktop app continues to enforce those hours.
 
 ---
 
