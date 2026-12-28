@@ -230,7 +230,8 @@ To deploy on Streamlit Community Cloud:
    `streamlit_app.py`.
 3. In Advanced settings, select Python 3.12, then deploy. Do not select Python
    3.13: the pinned MediaPipe version used by this project has no compatible
-   Linux wheel for it. Dependencies are listed in `requirements.txt`.
+   Linux wheel for it. Python dependencies are listed in `requirements.txt`;
+   Linux libraries required by OpenCV are listed in `packages.txt`.
 
 The Streamlit app observes the same operating hours configured in `config.py`.
 Those hours use the machine's local clock; on hosted deployments, check the
